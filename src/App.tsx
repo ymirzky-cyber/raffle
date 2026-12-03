@@ -74,9 +74,7 @@ function getHistoryWeekBounds(filter: HistoryWeekFilter) {
 
 export default function App() {
   const [, startTransition] = useTransition();
-  const [walletAddress, setWalletAddress] = useState<string>(
-    '0xC7D259cd57759307D33b2E77f33AC7AE6Fc9dd95'
-  );
+  const [walletAddress, setWalletAddress] = useState<string>('');
   const raffleDays = 30;
   const [historyWeekFilter, setHistoryWeekFilter] = useState<HistoryWeekFilter>('all');
   const [activeTab, setActiveTab] = useState<AppTab>('overview');
@@ -190,12 +188,6 @@ export default function App() {
     },
     []
   );
-
-  // Auto scan default wallet on first load
-  useEffect(() => {
-    handleScanWallet(walletAddress, raffleDays);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const handleApplyWallet = useCallback(
     (newAddress: string) => {
